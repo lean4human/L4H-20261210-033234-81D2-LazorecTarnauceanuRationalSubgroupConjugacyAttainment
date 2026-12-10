@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-033234-81D2-LazorecTarnauceanuRationalSubgroupConjugacyAttainment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite group $G$, let $L(G)$ be its lattice of all subgroups, and let $k'(G)$ be the number of orbits of $G$ on $L(G)$ under conjugation. Put $d'(G)=k'(G)/|L(G)|$.\n\nIs it true that for every pair of integers $a,b$ with $1\\le a<b$, there is a finite group $G$ such that $d'(G)=a/b$?",
+          "title": "Lazorec–Tărnăuceanu Problem 4.1 on exact rational values of the subgroup conjugacy ratio",
+          "value": "The question asks whether every rational in $(0,1)$ occurs as the ratio of the number of subgroup conjugacy classes to the total number of subgroups of a finite group."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限群，记 $L(G)$ 为它的全体子群构成的格，$k'(G)$ 为 $G$ 在 $L(G)$ 上作共轭作用所得的轨道数。令 $d'(G)=k'(G)/|L(G)|$。\n\n对任意满足 $1\\le a<b$ 的整数 $a,b$，是否存在有限群 $G$ 使得 $d'(G)=a/b$？",
+          "title": "Lazorec–Tărnăuceanu 关于子群共轭比有理数取值的第 4.1 题",
+          "value": "这一问题询问 $(0,1)$ 内的每个有理数能否成为某个有限群的子群共轭类数与子群总数之比。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mihai-Silviu Lazorec",
+          "Marius Tărnăuceanu"
+        ],
+        "locator": "§4, Problem 4.1, p. 13 (printed and PDF), the displayed question after the opening paragraph. The finite-group convention and definitions are in §1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Lazorec and Tărnăuceanu pose Problem 4.1 in arXiv:2508.14267v2. Their Corollary 2.4 proves attainment for consecutive ratios, and their Theorem A proves density for nilpotent groups. TrureTuring's fixed Lean theorem rational_attainment proves exact attainment for all the integer pairs in the question.",
+        "revision": "786d8ae99aa0333d5cc3bbd299b563cf2abb2775",
+        "sha256": "b16a25314ebe050ea3d13d62b716e560e24d2d52bcc60f6065706f20ca23f851"
+      },
+      "state": "preparing",
+      "target_digest": "8c4c9bc2fac2f9a819bfaf5e74e60f83389163e3483b70c0294cefad296ca804"
+    }
+  }
 }
