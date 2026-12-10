@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The pair (1,2) is included. Pairs with zero numerator or equal numerator and denominator are outside the stated input bounds.",
+      "clause": "integer-pairs",
+      "conclusion": "For each admissible integer pair the subsequent finite-group existential must realize its specified ratio.",
+      "definitions": "The source writes a/b for the rational represented by the two integer inputs, with b positive.",
+      "dependencies": "The integer relations and implications have their usual Mathlib meanings and require no arithmetic premise beyond the two inequalities.",
+      "hypotheses": "The implications express precisely 1 ≤ a and a < b and admit pairs with a common divisor.",
+      "nonvacuity": "The bounds hold for (1,2), and the bounds on a and b permit arbitrarily large choices of either parameter.",
+      "quantifiers": "The universal quantifiers range over both integer inputs before the existential choice of group.",
+      "scope_and_credit": "The quantified domain is stated by Lazorec and Tărnăuceanu at the start of Problem 4.1 on page 13.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every Group has an identity and a trivial subgroup. A trivial group has ratio one, outside the required open interval.",
+      "clause": "finite-group-witness",
+      "conclusion": "The existential conjunction requires both finiteness and the prescribed count equality on the same group structure.",
+      "definitions": "The letI binding installs the exact chosen Group instance for both subgroup and conjugation counts, with Finite G asserting finiteness. Every finite group has an isomorphic model on a finite set in Type, and Section 1 records invariance of the ratio under isomorphisms.",
+      "dependencies": "The carrier, Group instance and Finite predicate are standard Mathlib objects used together by the dependent existential.",
+      "hypotheses": "The group witness is subject to finiteness and the defining group laws. The source allows every finite-group structure.",
+      "nonvacuity": "An actual finite group is required by the existential. Corollary 2.4 gives the dihedral group of order ten for the allowed ratio one half.",
+      "quantifiers": "For each input pair the existential provides a carrier and a group structure that can depend on those inputs.",
+      "scope_and_credit": "The finite-group convention is on page 1, and the unrestricted existence of a finite group is asked in Problem 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Bottom and top both belong to the lattice and coincide in a trivial group, in which case they contribute one subgroup.",
+      "clause": "subgroup-lattice-count",
+      "conclusion": "The denominator of the source ratio is the integer cast of Nat.card (Subgroup G) in the equality.",
+      "definitions": "The type Subgroup G represents the whole lattice L(G) in the sense of Section 1, with its trivial and full subgroups.",
+      "dependencies": "Subgroup G is a Mathlib type and can be represented by subsets of the finite carrier, so Nat.card is its ordinary finite size.",
+      "hypotheses": "The installed Group G instance defines the subgroups, and finiteness of G makes the set of its subgroups finite.",
+      "nonvacuity": "The trivial subgroup guarantees positive cardinality of the finite lattice, which makes division by this count valid.",
+      "quantifiers": "The cardinality ranges over every subgroup of the group witness, including every subgroup involved in the conjugation action.",
+      "scope_and_credit": "Page 1 defines L(G) as the subgroup lattice, and page 2 places its full cardinality in the denominator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial subgroup and the whole group each have a singleton orbit under every inner conjugation.",
+      "clause": "inner-conjugacy-count",
+      "conclusion": "The quotient cardinality counts one element for each subgroup conjugacy class and supplies the source numerator k′(G).",
+      "definitions": "ConjAct G acts by inner conjugation, taking H to gHg⁻¹. The orbit quotient identifies precisely the subgroups related by that action.",
+      "dependencies": "The Mathlib ConjAct action, MulAction.orbitRel setoid and Quotient realize the source equivalence using the scoped Pointwise action.",
+      "hypotheses": "The action uses the actual Group G structure fixed by letI and acts on the complete subgroup lattice.",
+      "nonvacuity": "The quotient is finite and has the class of the trivial subgroup. Its Nat.card is therefore positive.",
+      "quantifiers": "The orbit relation on every pair of subgroups is witnessed by an element of the same finite ambient group.",
+      "scope_and_credit": "The numerator k′(G) is defined as the number of subgroup conjugacy classes in Section 1 on page 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exact attainment is requested for every ratio strictly between zero and one, including unreduced presentations of the same rational.",
+      "clause": "exact-ratio",
+      "conclusion": "Multiplying k′(G)/|L(G)| = a/b by the positive denominators gives b·k′(G) = a·|L(G)|. Dividing back gives the original equality.",
+      "definitions": "The source defines d′(G) as k′(G) divided by |L(G)|, and Lean casts the corresponding two finite counts to integers.",
+      "dependencies": "The correspondence uses ordinary integer casts and equality of rational fractions. The target imports Mathlib for its group action and finite counts.",
+      "hypotheses": "Both b and |L(G)| are positive by the stated integer bounds and the trivial subgroup of the finite witness.",
+      "nonvacuity": "Positive denominators make the equivalence reversible, and the target still demands one witness that meets the exact equality.",
+      "quantifiers": "The count equality is inside the finite-group existential for each allowed universally quantified pair.",
+      "scope_and_credit": "Problem 4.1 asks for exact attainment. The paper proves consecutive-ratio attainment and nilpotent density. TrureTuring supplies the affirmative theorem for the full target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5cb12bf9f4f3744f78cefc7ecc96aca9bc3c970eaa0b91e55556e3744f348fff",
+  "repository": "lean4human/L4H-20261210-033234-81D2-LazorecTarnauceanuRationalSubgroupConjugacyAttainment",
+  "reviewer_operation": "site-review-RdSxmTnDd8FpQQRQEG4TZ2S6H0Ygwy1DGxpSH-BswG8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five rows cover the arbitrary integer pair and both inequalities, finite-group existence, the full subgroup lattice, the inner-conjugacy class count and exact ratio equality. Section 1 supplies the definitions and the finite-group convention, and Problem 4.1 on page 13 supplies the quantifiers and required ratio. The paragraph after the question describes a sufficient construction. Problems 4.2 and 4.3 are independent. Every row binds literal substrings of the frozen README and Target.lean.",
+  "source_digest": "b16a25314ebe050ea3d13d62b716e560e24d2d52bcc60f6065706f20ca23f851",
+  "target_id": "proposition"
+}

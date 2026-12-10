@@ -24,6 +24,30 @@
           "value": "这一问题询问 $(0,1)$ 内的每个有理数能否成为某个有限群的子群共轭类数与子群总数之比。"
         }
       },
+      "review": {
+        "boundary_cases": "Inputs with a = 1 are included when b > 1. The rational endpoints zero and one are outside the required range. The lattice includes both the trivial subgroup and the whole group.",
+        "correspondence": {
+          "conclusion": "For each such pair the witnesses supply a finite group with a cross-multiplied integer equality between the subgroup and orbit counts.",
+          "correspondence": "The orbit setoid of ConjAct G on Subgroup G is the source inner-conjugacy relation. Each cardinality is finite, and positivity of both denominators gives the equivalence with the exact source ratio.",
+          "definitions": "Section 1, pages 1–2, assigns k′(G) to subgroup conjugacy classes, L(G) to the whole subgroup lattice and d′(G) to their quotient. The finite-group convention is stated on page 1.",
+          "hypotheses": "The parameters are integers with lower bound 1 on a and strict bound a < b. The witness may be any finite group, and the pair may have common factors.",
+          "reviewer": "site-review-RdSxmTnDd8FpQQRQEG4TZ2S6H0Ygwy1DGxpSH-BswG8",
+          "scope": "The target represents the affirmative proposition in Problem 4.1. Problems 4.2 and 4.3 concern structural or extremal questions with distinct scopes.",
+          "source_statement": "ArXiv v2, Section 4, printed and PDF page 13, Problem 4.1 asks whether for each integer pair with 1 ≤ a < b a finite group attains the ratio a/b exactly."
+        },
+        "dependencies": "The target uses Mathlib for Group, Finite, the ConjAct action, Subgroup, Quotient and Nat.card. The TrureTuring dependency appears in the later proof citation.",
+        "domains": "The outer domain is all integer pairs, restricted only by the implications. The existential uses an actual group carrier and its Group instance and asserts Finite G. Any finite group can be relabeled on a finite type in Type by transporting its group structure, preserving the ratio by isomorphism.",
+        "evidence": {
+          "audit_sha256": "917641226d04b09ea2c6a10e9012dd7cf92926ed8a7402fe91a88454f06e43f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5cb12bf9f4f3744f78cefc7ecc96aca9bc3c970eaa0b91e55556e3744f348fff"
+        },
+        "nonvacuity": "For example (1,2) satisfies both bounds. The finite subgroup lattice contains the trivial subgroup, and the quotient contains its orbit, ensuring the count expression describes an actual ratio.",
+        "preparer": "site-publication-786d8ae99aa0333d5cc3bbd299b563cf2abb2775",
+        "reviewer": "site-review-RdSxmTnDd8FpQQRQEG4TZ2S6H0Ygwy1DGxpSH-BswG8",
+        "source_sha256": "b16a25314ebe050ea3d13d62b716e560e24d2d52bcc60f6065706f20ca23f851",
+        "target_digest": "8c4c9bc2fac2f9a819bfaf5e74e60f83389163e3483b70c0294cefad296ca804"
+      },
       "source": {
         "authors": [
           "Mihai-Silviu Lazorec",
@@ -35,7 +59,7 @@
         "revision": "786d8ae99aa0333d5cc3bbd299b563cf2abb2775",
         "sha256": "b16a25314ebe050ea3d13d62b716e560e24d2d52bcc60f6065706f20ca23f851"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8c4c9bc2fac2f9a819bfaf5e74e60f83389163e3483b70c0294cefad296ca804"
     }
   }
