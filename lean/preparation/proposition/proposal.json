@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Is it true that for every pair of integers $a,b$ with $1\\le a<b$, there is a finite group $G$ such that $d'(G)=a/b$?",
+      "id": "integer-pairs",
+      "lean_fragment": "∀ a b : ℤ, 1 ≤ a → a < b →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a finite group $G$ such that $d'(G)=a/b$?",
+      "id": "finite-group-witness",
+      "lean_fragment": "∃ (G : Type) (groupG : Group G),\n      letI : Group G := groupG\n      Finite G ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The lattice $L(G)$ includes the trivial subgroup and $G$ itself.",
+      "id": "subgroup-lattice-count",
+      "lean_fragment": "Nat.card (Subgroup G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Two subgroups $H,K\\le G$ lie in the same orbit exactly when $K=gHg^{-1}$ for some $g\\in G$.",
+      "id": "inner-conjugacy-count",
+      "lean_fragment": "Nat.card (Quotient (MulAction.orbitRel (ConjAct G) (Subgroup G)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite group $G$, let $L(G)$ be its lattice of all subgroups, and let $k'(G)$ be the number of orbits of $G$ on $L(G)$ under conjugation. Put $d'(G)=k'(G)/|L(G)|$.\n\nIs it true that for every pair of integers $a,b$ with $1\\le a<b$, there is a finite group $G$ such that $d'(G)=a/b$?",
+      "id": "exact-ratio",
+      "lean_fragment": "b * (Nat.card (Quotient (MulAction.orbitRel (ConjAct G) (Subgroup G))) : ℤ) =\n          a * (Nat.card (Subgroup G) : ℤ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-786d8ae99aa0333d5cc3bbd299b563cf2abb2775",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition uses the entire subgroup lattice and its quotient by inner conjugation. The subgroup count is positive, so the integer equality of cross products expresses the exact rational value.",
+      "credit": "Mihai-Silviu Lazorec and Marius Tărnăuceanu pose the question in arXiv:2508.14267v2, Section 4, page 13. The affirmative solution is due to the fixed TrureTuring theorem rational_attainment at revision 60e05b8f00446405fcf3d4251896a4c004852ef7.",
+      "motivation": "Problem 4.1 asks for exact finite-group witnesses for every prescribed rational strictly between zero and one. Theorem A establishes density for ratios of nilpotent groups, and Corollary 2.4 gives exact witnesses for consecutive ratios.",
+      "statement": "For a finite group $G$, let $L(G)$ be its lattice of all subgroups, and let $k'(G)$ be the number of orbits of $G$ on $L(G)$ under conjugation. Put $d'(G)=k'(G)/|L(G)|$.\n\nIs it true that for every pair of integers $a,b$ with $1\\le a<b$, there is a finite group $G$ such that $d'(G)=a/b$?",
+      "title": "Lazorec–Tărnăuceanu Problem 4.1 on exact rational values of the subgroup conjugacy ratio"
+    },
+    "zh": {
+      "contribution": "形式化命题对完整子群格及其内共轭轨道计数。子群总数为正，因而整数交叉相乘的等式等价于指定比值的精确等式。",
+      "credit": "Mihai-Silviu Lazorec 与 Marius Tărnăuceanu 在 arXiv:2508.14267v2 第 4 节第 13 页提出该问题。肯定解答由 TrureTuring 固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 的定理 rational_attainment 给出。",
+      "motivation": "原文第 4.1 题要求对零与一之间的任意指定有理数给出比值恰好相等的有限群。推论 2.4 给出相邻整数之比的精确取值，定理 A 给出幂零群取值的稠密性。",
+      "statement": "设 $G$ 为有限群，记 $L(G)$ 为它的全体子群构成的格，$k'(G)$ 为 $G$ 在 $L(G)$ 上作共轭作用所得的轨道数。令 $d'(G)=k'(G)/|L(G)|$。\n\n对任意满足 $1\\le a<b$ 的整数 $a,b$，是否存在有限群 $G$ 使得 $d'(G)=a/b$？",
+      "title": "Lazorec–Tărnăuceanu 关于子群共轭比有理数取值的第 4.1 题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-033234-81D2-LazorecTarnauceanuRationalSubgroupConjugacyAttainment",
+  "review_scope": {
+    "boundary_cases": "Inputs with a = 1 are included when b > 1. The rational endpoints zero and one are outside the required range. The lattice includes both the trivial subgroup and the whole group.",
+    "correspondence": {
+      "conclusion": "For each such pair the witnesses supply a finite group with a cross-multiplied integer equality between the subgroup and orbit counts.",
+      "correspondence": "The orbit setoid of ConjAct G on Subgroup G is the source inner-conjugacy relation. Each cardinality is finite, and positivity of both denominators gives the equivalence with the exact source ratio.",
+      "definitions": "Section 1, pages 1–2, assigns k′(G) to subgroup conjugacy classes, L(G) to the whole subgroup lattice and d′(G) to their quotient. The finite-group convention is stated on page 1.",
+      "hypotheses": "The parameters are integers with lower bound 1 on a and strict bound a < b. The witness may be any finite group, and the pair may have common factors.",
+      "reviewer": "site-review-RdSxmTnDd8FpQQRQEG4TZ2S6H0Ygwy1DGxpSH-BswG8",
+      "scope": "The target represents the affirmative proposition in Problem 4.1. Problems 4.2 and 4.3 concern structural or extremal questions with distinct scopes.",
+      "source_statement": "ArXiv v2, Section 4, printed and PDF page 13, Problem 4.1 asks whether for each integer pair with 1 ≤ a < b a finite group attains the ratio a/b exactly."
+    },
+    "dependencies": "The target uses Mathlib for Group, Finite, the ConjAct action, Subgroup, Quotient and Nat.card. The TrureTuring dependency appears in the later proof citation.",
+    "domains": "The outer domain is all integer pairs, restricted only by the implications. The existential uses an actual group carrier and its Group instance and asserts Finite G. Any finite group can be relabeled on a finite type in Type by transporting its group structure, preserving the ratio by isomorphism.",
+    "nonvacuity": "For example (1,2) satisfies both bounds. The finite subgroup lattice contains the trivial subgroup, and the quotient contains its orbit, ensuring the count expression describes an actual ratio.",
+    "preparer": "site-publication-786d8ae99aa0333d5cc3bbd299b563cf2abb2775",
+    "reviewer": "site-review-RdSxmTnDd8FpQQRQEG4TZ2S6H0Ygwy1DGxpSH-BswG8",
+    "source_sha256": "b16a25314ebe050ea3d13d62b716e560e24d2d52bcc60f6065706f20ca23f851",
+    "target_digest": "8c4c9bc2fac2f9a819bfaf5e74e60f83389163e3483b70c0294cefad296ca804"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mihai-Silviu Lazorec",
+      "Marius Tărnăuceanu"
+    ],
+    "locator": "§4, Problem 4.1, p. 13 (printed and PDF), the displayed question after the opening paragraph. The finite-group convention and definitions are in §1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Lazorec and Tărnăuceanu pose Problem 4.1 in arXiv:2508.14267v2. Their Corollary 2.4 proves attainment for consecutive ratios, and their Theorem A proves density for nilpotent groups. TrureTuring's fixed Lean theorem rational_attainment proves exact attainment for all the integer pairs in the question.",
+    "revision": "786d8ae99aa0333d5cc3bbd299b563cf2abb2775",
+    "sha256": "b16a25314ebe050ea3d13d62b716e560e24d2d52bcc60f6065706f20ca23f851"
+  },
+  "source_digest": "b16a25314ebe050ea3d13d62b716e560e24d2d52bcc60f6065706f20ca23f851",
+  "sources": {
+    "README.md": {
+      "sha256": "b16a25314ebe050ea3d13d62b716e560e24d2d52bcc60f6065706f20ca23f851"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Pointwise\n\n/-- Problem 4.1. The subgroup count and its inner-conjugacy orbit count\nare compared by integer cross-multiplication. -/\ndef wishpool_target_prop : Prop :=\n  ∀ a b : ℤ, 1 ≤ a → a < b →\n    ∃ (G : Type) (groupG : Group G),\n      letI : Group G := groupG\n      Finite G ∧\n        b * (Nat.card (Quotient (MulAction.orbitRel (ConjAct G) (Subgroup G))) : ℤ) =\n          a * (Nat.card (Subgroup G) : ℤ)\n",
+    "state": "preparing",
+    "target_digest": "8c4c9bc2fac2f9a819bfaf5e74e60f83389163e3483b70c0294cefad296ca804"
+  },
+  "target_id": "proposition"
+}
